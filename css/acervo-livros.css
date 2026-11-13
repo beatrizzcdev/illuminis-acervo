@@ -373,7 +373,7 @@ select {
 }
 
 .genero.ativo {
-    background: #6a4028;
+    background: #e29a31;
     color: white;
 }
 
@@ -511,7 +511,7 @@ select {
 }
 
 .paginas strong {
-    background: #6a4028;
+    background:  #e29a31;
     color: white;
 
     width: 23px;
@@ -522,6 +522,8 @@ select {
     align-items: center;
 
     border-radius: 4px;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
 .livros {
@@ -1002,71 +1004,166 @@ footer {
 }
 
 
-@media (max-width: 1200px) {
 
-    .livros {
-        grid-template-columns:
-            repeat(4, minmax(120px, 1fr));
-    }
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden; 
+}
 
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 
-@media (max-width: 900px) {
+/* ---------- Topo---------- */
 
-    .sidebar {
-        width: 180px;
-    }
+.topo {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+}
 
+@media (max-width: 1024px) {
     .topo {
-        gap: 25px;
+        gap: 12px 32px;
+        padding: 8px 20px;
     }
+}
 
-    .menu-principal {
-        gap: 15px;
+@media (max-width: 768px) {
+    .topo {
+        padding: 8px 16px;
     }
-
-    .livros {
-        grid-template-columns:
-            repeat(3, minmax(120px, 1fr));
-    }
-
 }
 
 
-@media (max-width: 700px) {
+/* ---------- Catálogo ---------- */
 
-    .sidebar {
-        display: none;
+
+.livros {
+    grid-template-columns: repeat(auto-fill, minmax(max(135px, calc((100% - 60px) / 6)), 1fr));
+}
+
+
+/* ---------- Tablet e celular---------- */
+
+@media (max-width: 768px) {
+    .pesquisa {
+        flex-wrap: wrap;
     }
 
-    .topo {
-        padding: 0 15px;
+    .campo-pesquisa {
+        flex: 1 1 100%;
     }
 
-    .menu-principal {
-        display: none;
+    .botao-filtro,
+    .ordenar {
+        flex: 1 1 auto;
     }
 
+    .ordenar {
+        min-width: 0;
+    }
+}
+
+
+/* ---------- Celular---------- */
+
+@media (max-width: 576px) {
     .conteudo {
         padding: 12px;
     }
 
-    .area-livros {
+    .banner {
         flex-direction: column;
-    }
-
-    .filtros {
-        width: 100%;
-    }
-
-    .livros {
-        grid-template-columns:
-            repeat(2, 1fr);
+        align-items: flex-start;
     }
 
     .banner-frase {
-        display: none;
+        text-align: left;
     }
 
+    .livros {
+        gap: 14px 10px;
+    }
+}
+
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+
+.menu-principal a,
+.menu-lateral a,
+.genero,
+.botao-filtro,
+.ordenar,
+.aplicar,
+.limpar,
+.favorito,
+.livro,
+.acoes-topo i {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+.menu-lateral a:hover,
+.genero:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background-color: #e29a31;
+}
+
+.menu-principal a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.livro:hover,
+.botao-filtro:hover,
+.ordenar:hover,
+.aplicar:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.limpar:hover,
+.acoes-topo i:hover {
+    transform: translateY(-4px);
+}
+
+.favorito:hover {
+    transform: scale(1.2);
+}
+
+.aplicar:active,
+.botao-filtro:active,
+.ordenar:active {
+    transform: translateY(-2px);
+}
+
+/* execeçao de moviemento pra quem se incomoda */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .menu-principal a:hover,
+    .menu-lateral a:hover,
+    .genero:hover,
+    .livro:hover,
+    .botao-filtro:hover,
+    .ordenar:hover,
+    .aplicar:hover,
+    .limpar:hover,
+    .acoes-topo i:hover,
+    .favorito:hover {
+        transform: none;
+    }
 }

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="../css/homepage.css">
     <title>Illuminis</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -10,14 +11,14 @@
 
 <body>
 
-<header class="topo">
+<header class="topo relative flex flex-wrap items-center justify-between gap-3 px-3 py-3 md:flex-nowrap md:px-8">
 
-    <div class="logo">
+    <div class="logo flex items-center gap-2 shrink-0">
         <i class="fa-solid fa-book-quran"></i>
         <span>Illuminis</span>
     </div>
 
-    <nav class="menu-principal">
+    <nav class="menu-principal flex items-center flex-nowrap gap-3">
         <a href="livros.html" class="ativo">
             Meus Livros
         </a>
@@ -32,7 +33,7 @@
         </a>
     </nav>
 
-    <div class="acoes-topo">
+    <div class="acoes-topo flex items-center gap-5">
         <i class="fa-solid fa-magnifying-glass"></i>
         <i class="fa-solid fa-bell"></i>
         <i class="fa-solid fa-circle-user"></i>
@@ -41,38 +42,38 @@
 </header>
 
     
-    <header class="hero">
-        <h4>Boas-vindas, Usuário!👋</h4>
+    <header class="hero flex flex-col items-left gap-3">
+        <h4 class="font-bold">Boas-vindas, Usuário!👋</h4>
         <h1>Encontre sua próxima leitura</h1>
         <h4>Grandes histórias te esperam. Descubra, leia, compartilhe.</h4>
-        <div class="barra-pesquisa">
-            <input type="text" placeholder="Pesquisar por título, autor, gênero...">
-            <button>
+        <div class="barra-pesquisa flex items-left gap-2 w-full max-w-xl">
+            <input type="text" class="bg-red-50" placeholder="Pesquisar por título, autor, gênero...">
+            <button class="transition duration-300-hover:scale-105">
                 <i class="fa-solid fa-magnifying-glass" style="color: rgb(255, 255, 255);"></i>
             </button>
         </div>
     </header>
 
-    <section class="atalhos">
-        <a href="livros.html">
+    <section class="atalhos grid grid-cols-2 md:grid-cols-4 gap-4">
+        <a href="livros.html" class="flex flex-col items-left gap-2 transition duration-300">
             <i class="fa-solid fa-book"></i>
             <h3>Meus Livros</h3>
             <span>Organize sua leitura</span>
         </a>
 
-        <a href="acervo.html">
+        <a href="acervo.html" class="flex flex-col items-left gap-2 transition duration-300">
             <i class="fa-solid fa-bookmark"></i>
             <h3>Acervos</h3>
             <span>Explore novos livros</span>
         </a>
 
-        <a href="#">
+        <a href="#" class="flex flex-col items-left gap-2 transition duration-300">
             <i class="fa-solid fa-fire"></i>
             <h3>Em alta</h3>
             <span>Os mais populares</span>
         </a>
 
-        <a href="#">
+        <a href="#" class="flex flex-col items-left gap-2 transition duration-300">
             <i class="fa-solid fa-book-open-reader"></i>
             <h3>Resenhas</h3>
             <span>Leia e compartilhe</span>
@@ -82,13 +83,13 @@
     <main>
         <section class="em-alta">
 
-            <div class="titulo-secao">
-                <h2><i class="fa-solid fa-fire"></i>Em Alta</h2>
+            <div class="titulo-secao flex items-center gap-3">
+                <h2 class="flex items-left gap-2"><i class="fa-solid fa-fire items-left gap-2"></i>Em Alta</h2>
             </div>
 
-            <div class="livros">
+            <div class="livros grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
                 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://m.media-amazon.com/images/I/71P-Mok4cqL._SY466_.jpg" alt="capa de Estilhaça-me">
 
                     <h3>Estilhaça-me</h3>
@@ -99,7 +100,7 @@
                     <small>Distopia</small>
                 </div>
 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://i.pinimg.com/736x/48/24/16/4824167e6495f00dca15b47e3c76200b.jpg" alt="Capa de Verity">
 
                 <h3>Verity</h3>
@@ -110,7 +111,7 @@
                 <small>Suspense</small>
             </div>
 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://m.media-amazon.com/images/I/51yavRG-9kL._SY445_SX342_ML2_.jpg" alt="Capa de O Acordo">
 
                     <h3>O Acordo</h3>
@@ -121,7 +122,7 @@
                     <small>Romance</small>
                 </div>
 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://i.pinimg.com/736x/bd/4a/c4/bd4ac4f01f2babe1e7a5c948581e9a29.jpg" alt="Capa de A estranha na cama">
 
                     <h3>A Estranha na Cama</h3>
@@ -132,7 +133,7 @@
                     <small>Thriller</small>
                 </div>
 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://i.pinimg.com/736x/17/5f/3e/175f3e31cdcbc334e75e2fcc46b57531.jpg" alt="Capa de O Pequeno Príncipe">
 
                     <h3>O Pequeno Príncipe</h3>
@@ -143,7 +144,7 @@
                     <small>Clássico</small>
                 </div>
 
-                <div class="livro">
+                <div class="livro transition-all duration-300 hover:shadow-md">
                     <img src="https://i.pinimg.com/1200x/0b/be/3f/0bbe3f2e912495ebe7d8efa9b3c78c0a.jpg" alt="Capa de A Biblioteca da Meia-Noite">
 
                     <h3>A Biblioteca da Meia-Noite</h3>
@@ -162,7 +163,7 @@
             <h2><i class="fa-solid fa-bookmark"></i>Seu acervo</h2>
         </div>
 
-        <div class="livros">
+        <div class="livros grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
 
         <div class="livro">
             <img src="https://i.pinimg.com/736x/48/24/16/4824167e6495f00dca15b47e3c76200b.jpg" alt="Capa de Verity">
@@ -226,7 +227,7 @@
     </section>
     </main>
 
-    <footer>
+    <footer class="flex justify-center items-center px-4 py-5">
         <p>© 2026 ILLUMINIS — Todos os direitos reservados.</p>
     </footer>
 

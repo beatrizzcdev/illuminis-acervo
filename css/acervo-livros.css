@@ -1067,6 +1067,63 @@ img {
      
      
 
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ---------- Celular---------- */
+
+/* ---------- Topo---------- */
+
+.topo {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
+    .topo {
+        gap: 12px 32px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .topo {
+        padding: 8px 16px;
+    }
+}
+
+
+/* ---------- Catálogo ---------- */
+
+
+.livros {
+    grid-template-columns: repeat(auto-fill, minmax(max(135px, calc((100% - 60px) / 6)), 1fr));
+}
+
+
+/* ---------- Tablet e celular---------- */
+
+@media (max-width: 768px) {
+    .pesquisa {
+        flex-wrap: wrap;
+    }
+
+    .campo-pesquisa {
+        flex: 1 1 100%;
+    }
+
+    .botao-filtro,
+    .ordenar {
+        flex: 1 1 auto;
+    }
+
+    .ordenar {
+        min-width: 0;
+    }
 }
 
 
@@ -1096,6 +1153,58 @@ img {
    ANIMAÇÕES
 ========================================================= */
 
+.menu-principal a,
+.menu-lateral a,
+.genero,
+.botao-filtro,
+.ordenar,
+.aplicar,
+.limpar,
+.favorito,
+.livro,
+.acoes-topo i {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+.menu-lateral a:hover,
+.genero:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background-color: #e29a31;
+}
+
+.menu-principal a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.livro:hover,
+.botao-filtro:hover,
+.ordenar:hover,
+.aplicar:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.limpar:hover,
+.acoes-topo i:hover {
+    transform: translateY(-4px);
+}
+
+.favorito:hover {
+    transform: scale(1.2);
+}
+
+.aplicar:active,
+.botao-filtro:active,
+.ordenar:active {
+    transform: translateY(-2px);
+}
+
 /* execeçao de moviemento pra quem se incomoda */
 @media (prefers-reduced-motion: reduce) {
     * {
@@ -1115,4 +1224,5 @@ img {
     .favorito:hover {
         transform: none;
     }
+}
 }

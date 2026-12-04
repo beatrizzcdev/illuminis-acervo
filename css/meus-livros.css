@@ -125,6 +125,44 @@ body {
     cursor: pointer;
 }
 
+.botao-tema {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* Modo escuro */
+body.modo-escuro {
+    background-color: #1e1b1a;
+    color: #f5eee8;
+}
+
+/* SIDEBAR NO MODO ESCURO */
+
+body.modo-escuro .sidebar {
+    background-color: #29211e;
+    border-right: 1px solid #49372f;
+    color: #f5eee8;
+}
+
+/* Textos e links da sidebar */
+body.modo-escuro .sidebar a {
+    color: #d8c5b5;
+}
+
+body.modo-escuro .lendo {
+    color: #f5eee8;
+
+}
+
+/* Efeito ao passar o mouse */
+body.modo-escuro .sidebar a:hover {
+    background-color: #49372f;
+    color: #ffffff;
+    border-radius: 10px;
+}
 
 
 /* ==================================================
@@ -681,7 +719,6 @@ body {
 
 }
 
-
 .livro-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
@@ -933,23 +970,47 @@ body {
 /* ==================================================
    RESPONSIVIDADE
 ================================================== */
+/* BOTÃO HAMBÚRGUER */
+
+.menu-hamburguer {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* TABLETS E CELULARES */
 
 @media (max-width: 1000px) {
 
+    .menu-hamburguer {
+        display: block;
+    }
+
     .sidebar {
-        width: 190px;
+        display: flex;
+        flex-direction: column;
+
+        position: fixed;
+        top: 58px;
+        left: 0;
+
+        width: 230px;
+        height: calc(100vh - 58px);
+
+        z-index: 1000;
+        background: #f0e5d9;
+
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
     }
 
-    .logo {
-        width: 190px;
+    .sidebar.aberto {
+        transform: translateX(0);
     }
-
-    .livro-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
 }
-
 
 @media (max-width: 700px) {
 
@@ -964,6 +1025,18 @@ body {
     .sidebar {
         display: none;
     }
+
+    .sidebar.aberto {
+    display: block;
+    position: fixed;
+    top: 58px;
+    left: 0;
+    width: 230px;
+    height: calc(100vh - 58px);
+    z-index: 1000;
+    overflow-y: auto;
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.15);
+}
 
     .conteudo {
         padding: 12px;
@@ -1027,3 +1100,4 @@ footer {
 
     font-size: 11px;
 }
+

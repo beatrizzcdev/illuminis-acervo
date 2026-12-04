@@ -24,13 +24,21 @@
     </div>
 
     <nav class="menu-principal">
-        <a href="livros.html" class="ativo"> Meus Livros</a>
+        <a href="livros.html" class="ativo"> Meus Livros</a> 
         <a href="acervo.html">Acervos</a>
         <a href="#">Em Alta</a>
         <a href="#">Resenhas</a>
     </nav>
 
     <div class="acoes-topo">
+        <button id="botao-tema" class="botao-tema">
+        <i class="fa-solid fa-moon"></i>
+        </button>
+
+        <button id="menu-hamburguer" class="menu-hamburguer">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
         <i class="fa-solid fa-magnifying-glass"></i>
         <i class="fa-solid fa-bell"></i>
         <i class="fa-solid fa-circle-user"></i>
@@ -39,7 +47,7 @@
 </header>
 
 <div class="layout">
-    <aside class="sidebar">
+    <aside class="sidebar" id= "sidebar">
 
         <div class="perfil">
             <div class="avatar">
@@ -56,7 +64,7 @@
 
 <nav class="menu-lateral">
 
-    <a href="#" class="hover:bg-white hover:rounded-lg transition-all duration-200"> 
+    <a href="livros.html" class="hover:bg-white hover:rounded-lg transition-all duration-200"> 
         <i class="fa-solid fa-book-open"></i>
         <span>Meus Livros</span>
     </a>
@@ -71,7 +79,7 @@
         <span>Favoritos</span>
     </a>
     
-    <a href="#" class="hover:bg-white hover:rounded-lg transition-all duration-200">
+    <a href="acervo.html" class="hover:bg-white hover:rounded-lg transition-all duration-200">
         <i class="fa-solid fa-book-open"></i>
         <span>Acervos</span>
     </a>
@@ -218,7 +226,7 @@
                 <div class="titulo-section">
                     <div class="titulo">
                         <i class="fa-solid fa-book-open"></i>
-                        <h2>Lendo agora</h2>
+                        <h2 class="lendo">Lendo agora</h2>
                     </div>
                     <a href="#">Ver todos →</a>
                 </div>
@@ -836,6 +844,22 @@
 
             </section>
 
+            <!-- RECOMENDADOS PARA VOCÊ -->
+        <section class="livros-section">
+
+        <div class="titulo-section">
+            <div class="titulo">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <h2>Recomendados para você</h2>
+            </div>
+        </div>
+
+        <div id="lista-recomendados" class="livro-grid">
+
+        </div>
+
+    </section>
+
         </main>
 
     </div>
@@ -844,6 +868,6 @@
         <p>© 2026 Illuminius— Todos os direitos reservados.</p>
     </footer>
 
-
+<script src="livros.js"></script>
 </body>
 </html>

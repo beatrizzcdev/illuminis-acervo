@@ -32,11 +32,17 @@
             <a href="#">Resenhas</a>
         </nav>
 
-        <div class="acoes-topo">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <i class="fa-solid fa-bell"></i>
-            <i class="fa-solid fa-circle-user"></i>
-        </div>
+       <div class="acoes-topo">
+
+    <button id="modoEscuro" class="botao-tema" type="button">
+        <i class="fa-solid fa-moon"></i>
+    </button>
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <i class="fa-solid fa-bell"></i>
+    <i class="fa-solid fa-circle-user"></i>
+
+</div>
 
     </header>
 
@@ -468,12 +474,7 @@
 
             </section>
 
-            <!-- Seção gerada pelo JavaScript (array + createElement + for...of) -->
-            <section class="destaques">
-                <h2>Destaques da semana</h2>
-                <div class="lista-destaques" id="lista-destaques"></div>
-            </section>
-
+            
             <section class="contato" id="contato">
                 <h2>Sugira um livro</h2>
                 <p>Não achou o que procurava? Conte pra gente.</p>
@@ -513,6 +514,21 @@
     </footer>
 
     <script src="../script/script.js"></script>
+    <script>
+    let botaoTema = document.getElementById("modoEscuro");
+
+    botaoTema.addEventListener("click", function() {
+
+        document.body.classList.toggle("modo-escuro");
+
+        if (document.body.classList.contains("modo-escuro")) {
+            botaoTema.innerHTML = '<i class="fa-solid fa-sun"></i>';
+        } else {
+            botaoTema.innerHTML = '<i class="fa-solid fa-moon"></i>';
+        }
+
+    });
+</script>
 </body>
 
 </html>

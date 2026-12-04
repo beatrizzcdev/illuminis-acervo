@@ -1227,7 +1227,7 @@ img {
 }
 }
 
-/* ---------- Menu hambúrguer ---------- */
+/* ---------- Menu hambúrguer ----- */
 .hamburguer {
     display: none;
     margin-left: auto;
@@ -1261,26 +1261,6 @@ img {
     }
 }
 
-/* ---------- Destaques (gerados pelo JS) ---------- */
-.destaques { margin-top: 40px; }
-.destaques h2 { font-size: 20px; margin-bottom: 14px; }
-
-.lista-destaques {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 14px;
-}
-
-.destaque {
-    padding: 14px;
-    background: #fffaf6;
-    border: 1px solid #e5d9ce;
-    border-radius: 7px;
-}
-
-.destaque h3 { font-size: 14px; margin-bottom: 4px; }
-.destaque-autor { font-size: 11px; color: #806e60; margin-bottom: 8px; }
-.destaque-descricao { font-size: 12px; line-height: 1.5; }
 
 /* ---------- Formulário ---------- */
 .contato {
@@ -1332,3 +1312,66 @@ img {
 .mensagem-form { margin-top: 12px; font-size: 13px; }
 .mensagem-form.sucesso { color: #1c5c4a; }
 .mensagem-form.erro-geral { color: #b3261e; }
+
+
+
+/* BOTÃO MODO ESCURO */
+
+.botao-tema {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* MODO ESCURO */
+
+body.modo-escuro {
+    background-color: #211a17;
+    color: #f7f1e9;
+}
+
+body.modo-escuro .topo {
+    background-color: #352821;
+}
+
+body.modo-escuro .sidebar {
+    background-color: #352821;
+    color: #f7f1e9;
+    border-color: #624a3b;
+}
+
+body.modo-escuro .layout {
+    background-color: #211a17;
+}
+
+body.modo-escuro .livro,
+body.modo-escuro .card-recomendacao {
+    background-color: #49372d;
+    color: #f7f1e9;
+    border-color: #624a3b;
+}
+
+body.modo-escuro h1,
+body.modo-escuro h2,
+body.modo-escuro h3,
+body.modo-escuro p,
+body.modo-escuro span,
+body.modo-escuro label {
+    color: #f7f1e9;
+}
+
+body.modo-escuro input,
+body.modo-escuro select {
+    background-color: #49372d;
+    color: #f7f1e9;
+    border-color: #765036;
+}
+
+body.modo-escuro .grupo-filtro,
+body.modo-escuro .filtros {
+    background-color: #352821;
+    color: #f7f1e9;
+}
+

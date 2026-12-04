@@ -27,39 +27,8 @@ if (btnMenu && menu) {
     });
 }
 
-// =========================================================
-// CONTEÚDO GERADO PELO JS: array de objetos + createElement
-// + append dentro de um for...of
-// =========================================================
-const destaques = [
-    { titulo: 'Sapiens', autor: 'Yuval Noah Harari', descricao: 'Uma breve história da humanidade, da pré-história aos dias de hoje.' },
-    { titulo: '1984', autor: 'George Orwell', descricao: 'Uma distopia sobre vigilância, controle e liberdade.' },
-    { titulo: 'O Pequeno Príncipe', autor: 'Antoine de Saint-Exupéry', descricao: 'Uma fábula sobre amizade e sobre o que realmente importa.' },
-    { titulo: 'Harry Potter e a pedra filosofal', autor: 'J.K. Rowling', descricao: 'O início da jornada de um jovem bruxo em Hogwarts.' }
-];
 
-function criarDestaques() {
-    if (!listaDestaques) return;
 
-    for (const item of destaques) {
-        const card = document.createElement('article');
-        card.className = 'destaque';
-
-        const titulo = document.createElement('h3');
-        titulo.textContent = item.titulo;
-
-        const autor = document.createElement('p');
-        autor.className = 'destaque-autor';
-        autor.textContent = item.autor;
-
-        const descricao = document.createElement('p');
-        descricao.className = 'destaque-descricao';
-        descricao.textContent = item.descricao;
-
-        card.append(titulo, autor, descricao);
-        listaDestaques.append(card);
-    }
-}
 
 // =========================================================
 // FILTROS (funcionam com os cards que já estão no HTML)
@@ -241,3 +210,4 @@ if (form) {
 // INÍCIO
 // =========================================================
 criarDestaques();
+

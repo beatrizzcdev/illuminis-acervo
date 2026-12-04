@@ -359,7 +359,7 @@ select {
 }
 
 .genero {
-    background: #fffaf5;
+  
 
     border: 1px solid #e2d5c8;
 
@@ -373,7 +373,7 @@ select {
 }
 
 .genero.ativo {
-    background: #6a4028;
+    background: #e29a31;
     color: white;
 }
 
@@ -460,8 +460,6 @@ select {
 
     border: none;
     border-radius: 5px;
-
-    background: #6a4028;
     color: white;
 
     padding: 10px;
@@ -475,7 +473,7 @@ select {
     width: 100%;
 
     border: none;
-    background: transparent;
+  
 
     color: #806b5b;
 
@@ -511,7 +509,7 @@ select {
 }
 
 .paginas strong {
-    background: #6a4028;
+    background:  #e29a31;
     color: white;
 
     width: 23px;
@@ -522,6 +520,8 @@ select {
     align-items: center;
 
     border-radius: 4px;
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
 }
 
 .livros {
@@ -1002,71 +1002,333 @@ footer {
 }
 
 
-@media (max-width: 1200px) {
 
-    .livros {
-        grid-template-columns:
-            repeat(4, minmax(120px, 1fr));
-    }
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden; 
+}
 
+img {
+    max-width: 100%;
+    height: auto;
 }
 
 
-@media (max-width: 900px) {
+/* ---------- Topo---------- */
 
-    .sidebar {
-        width: 180px;
-    }
+.topo {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+}
 
+@media (max-width: 1024px) {
     .topo {
-        gap: 25px;
+        gap: 12px 32px;
+        padding: 8px 20px;
     }
+}
 
-    .menu-principal {
-        gap: 15px;
+@media (max-width: 768px) {
+    .topo {
+        padding: 8px 16px;
     }
-
-    .livros {
-        grid-template-columns:
-            repeat(3, minmax(120px, 1fr));
-    }
-
 }
 
 
-@media (max-width: 700px) {
+/* ---------- Catálogo ---------- */
 
-    .sidebar {
-        display: none;
+
+.livros {
+    grid-template-columns: repeat(auto-fill, minmax(max(135px, calc((100% - 60px) / 6)), 1fr));
+}
+
+
+/* ---------- Tablet e celular---------- */
+
+@media (max-width: 768px) {
+    .pesquisa {
+        flex-wrap: wrap;
+    }
+    
+    .campo-pesquisa {
+        flex: 1 1 100%;
     }
 
+    .botao-filtro,
+    .ordenar {
+        flex: 1 1 auto;
+    }
+
+    .ordenar {
+        min-width: 0;
+    }
+     
+     
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* ---------- Celular---------- */
+
+/* ---------- Topo---------- */
+
+.topo {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 1024px) {
     .topo {
-        padding: 0 15px;
+        gap: 12px 32px;
+        padding: 8px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .topo {
+        padding: 8px 16px;
+    }
+}
+
+
+/* ---------- Catálogo ---------- */
+
+
+.livros {
+    grid-template-columns: repeat(auto-fill, minmax(max(135px, calc((100% - 60px) / 6)), 1fr));
+}
+
+
+/* ---------- Tablet e celular---------- */
+
+@media (max-width: 768px) {
+    .pesquisa {
+        flex-wrap: wrap;
     }
 
-    .menu-principal {
-        display: none;
+    .campo-pesquisa {
+        flex: 1 1 100%;
     }
 
+    .botao-filtro,
+    .ordenar {
+        flex: 1 1 auto;
+    }
+
+    .ordenar {
+        min-width: 0;
+    }
+}
+
+
+/* ---------- Celular---------- */
+
+@media (max-width: 576px) {
     .conteudo {
         padding: 12px;
     }
 
-    .area-livros {
+    .banner {
         flex-direction: column;
-    }
-
-    .filtros {
-        width: 100%;
-    }
-
-    .livros {
-        grid-template-columns:
-            repeat(2, 1fr);
+        align-items: flex-start;
     }
 
     .banner-frase {
-        display: none;
+        text-align: left;
     }
 
+    .livros {
+        gap: 14px 10px;
+    }
 }
+
+
+/* =========================================================
+   ANIMAÇÕES
+========================================================= */
+
+.menu-principal a,
+.menu-lateral a,
+.genero,
+.botao-filtro,
+.ordenar,
+.aplicar,
+.limpar,
+.favorito,
+.livro,
+.acoes-topo i {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background-color 0.3s ease;
+}
+
+
+.menu-lateral a:hover,
+.genero:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background-color: #e29a31;
+}
+
+.menu-principal a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.livro:hover,
+.botao-filtro:hover,
+.ordenar:hover,
+.aplicar:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.limpar:hover,
+.acoes-topo i:hover {
+    transform: translateY(-4px);
+}
+
+.favorito:hover {
+    transform: scale(1.2);
+}
+
+.aplicar:active,
+.botao-filtro:active,
+.ordenar:active {
+    transform: translateY(-2px);
+}
+
+/* execeçao de moviemento pra quem se incomoda */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .menu-principal a:hover,
+    .menu-lateral a:hover,
+    .genero:hover,
+    .livro:hover,
+    .botao-filtro:hover,
+    .ordenar:hover,
+    .aplicar:hover,
+    .limpar:hover,
+    .acoes-topo i:hover,
+    .favorito:hover {
+        transform: none;
+    }
+}
+}
+
+/* ---------- Menu hambúrguer ---------- */
+.hamburguer {
+    display: none;
+    margin-left: auto;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .hamburguer { display: block; }
+    .acoes-topo { margin-left: 0; }
+
+    .menu-principal {
+        display: none;
+        order: 3;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .menu-principal.aberto { display: flex; }
+
+    .menu-principal a {
+        width: 100%;
+        padding: 12px 0;
+        border-top: 1px solid rgba(255, 255, 255, .15);
+    }
+}
+
+/* ---------- Destaques (gerados pelo JS) ---------- */
+.destaques { margin-top: 40px; }
+.destaques h2 { font-size: 20px; margin-bottom: 14px; }
+
+.lista-destaques {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.destaque {
+    padding: 14px;
+    background: #fffaf6;
+    border: 1px solid #e5d9ce;
+    border-radius: 7px;
+}
+
+.destaque h3 { font-size: 14px; margin-bottom: 4px; }
+.destaque-autor { font-size: 11px; color: #806e60; margin-bottom: 8px; }
+.destaque-descricao { font-size: 12px; line-height: 1.5; }
+
+/* ---------- Formulário ---------- */
+.contato {
+    max-width: 560px;
+    margin: 40px auto 0;
+    padding: 24px;
+    background: #f8f0e8;
+    border: 1px solid #ded0c1;
+    border-radius: 9px;
+}
+
+.contato h2 { font-size: 20px; margin-bottom: 4px; }
+.contato > p { font-size: 13px; color: #806e60; }
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 14px;
+}
+
+.campo label { font-size: 12px; }
+
+.campo input,
+.campo textarea {
+    padding: 9px;
+    font-size: 13px;
+    background: #fffaf5;
+    border: 1px solid #d7c7b8;
+    border-radius: 6px;
+}
+
+.campo input.invalido,
+.campo textarea.invalido { border-color: #b3261e; }
+
+.erro { min-height: 14px; font-size: 11px; color: #b3261e; }
+
+.botao-enviar {
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #e29a31;
+    color: white;
+    cursor: pointer;
+}
+
+.mensagem-form { margin-top: 12px; font-size: 13px; }
+.mensagem-form.sucesso { color: #1c5c4a; }
+.mensagem-form.erro-geral { color: #b3261e; }

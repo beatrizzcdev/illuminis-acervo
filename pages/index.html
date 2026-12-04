@@ -18,6 +18,24 @@
         <span>Illuminis</span>
     </div>
 
+    <button class="menu-hamburguer" id="menuHamburguer">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="menu-principal" id="menuPrincipal">
+        <a href="livros.html" class="ativo">Meus Livros</a>
+
+        <a href="acervo.html">Acervos</a>
+
+        <a href="#">Em Alta</a>
+
+        <a href="#">Resenhas</a>
+    </nav>
+
+    <div class="acoes-topo">
+        <button id="modoEscuro" class="botao-tema" type="button">
+            <i class="fa-solid fa-moon"></i>
+        </button>
     <nav class="menu-principal flex items-center flex-nowrap gap-3">
         <a href="livros.html" class="ativo">
             Meus Livros
@@ -37,10 +55,10 @@
         <i class="fa-solid fa-magnifying-glass"></i>
         <i class="fa-solid fa-bell"></i>
         <i class="fa-solid fa-circle-user"></i>
+
     </div>
 
 </header>
-
     
     <header class="hero flex flex-col items-left gap-3">
         <h4 class="font-bold">Boas-vindas, Usuário!👋</h4>
@@ -222,14 +240,52 @@
 
             <small>♡ Quero ler</small>
         </div>
-
-        </div>
+    </div>
     </section>
+
+        <section class="recomendacoes">
+            <h2>✦ Descubra novas histórias</h2>
+            <p>Uma seleção especial para sua próxima leitura</p>
+
+            <div class="lista-recomendacoes" id="listaRecomendacoes">
+            </div>
+        </section>
+
+
+<section class="contato">
+    <h2>✦ Entre em contato</h2>
+    <p>Tem alguma dúvida ou sugestão? Fale com a gente!</p>
+
+    <form id="formContato">
+        <div class="campo-contato">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" placeholder="Digite seu nome">
+        </div>
+
+        <div class="campo-contato">
+            <label for="email">E-mail</label>
+            <input type="text" id="email" placeholder="Digite seu e-mail">
+        </div>
+
+        <div class="campo-contato">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" placeholder="Escreva sua mensagem"></textarea>
+        </div>
+
+        <button type="submit">Enviar mensagem</button>
+
+        <p id="resultadoFormulario"></p>
+    </form>
+</section>
+
+
     </main>
 
     <footer class="flex justify-center items-center px-4 py-5">
         <p>© 2026 ILLUMINIS — Todos os direitos reservados.</p>
     </footer>
+
+    <script src="../js/script.js"></script>
 
 </body>
 </html>

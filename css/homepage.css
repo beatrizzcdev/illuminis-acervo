@@ -25,6 +25,7 @@ body {
     padding: 0 38px;
 
     gap: 70px;
+    position: relative;
 }
 
 .logo {
@@ -68,6 +69,11 @@ body {
 }
 
 
+/* ITEM ATIVO */
+
+.menu-principal a {
+    transition: color 0.3s ease;
+}
 .menu-principal a.ativo::after {
     content: "";
 
@@ -81,7 +87,8 @@ body {
 
     background: #e9a15a;
 
-    border-radius: 5px 5px 0 0;
+.menu-principal a:hover {
+    color: #b18a68;
 }
 
 
@@ -100,11 +107,23 @@ body {
 
 .acoes-topo i {
     color: white;
-
     cursor: pointer;
 }
 
-
+.botao-tema {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0;
+}
 
 
 .hero {
@@ -483,4 +502,266 @@ footer {
     padding: 15px;
 
     font-size: 11px;
+}
+
+.menu-hamburguer {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+
+    .topo {
+        gap: 20px;
+        padding: 0 20px;
+    }
+
+    .menu-hamburguer {
+        display: block;
+        margin-left: auto;
+    }
+
+    .menu-principal {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        height: auto;
+        background-color: #f7f1e9;
+        padding: 20px;
+        gap: 20px;
+        z-index: 1000;
+    }
+
+    .menu-principal.ativo {
+        display: flex;
+    }
+
+    .menu-principal a {
+        color: #3f2a1e;
+    }
+
+    .acoes-topo {
+        margin-left: 0;
+    }
+
+}
+
+/* recomendaçoes */
+
+.recomendacoes {
+    margin: 0 60px 50px;
+    padding: 30px;
+    background-color: #eee1d4;
+    border-radius: 15px;
+}
+
+.recomendacoes h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 8px;
+}
+
+.recomendacoes > p {
+    color: #8c7b6d;
+    margin-bottom: 20px;
+}
+
+.lista-recomendacoes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card-recomendacao {
+    background-color: #fffaf5;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e4d8cc;
+}
+
+.card-recomendacao h3 {
+    margin-bottom: 8px;
+}
+
+.card-recomendacao p {
+    color: #8c7b6d;
+    margin-bottom: 10px;
+}
+
+.card-recomendacao span {
+    color: #765036;
+    font-size: 13px;
+}
+
+.card-recomendacao img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* escuro */
+
+body.modo-escuro {
+    background-color: #211a17;
+    color: #f7f1e9;
+}
+
+body.modo-escuro .recomendacoes {
+    background-color: #352821;
+}
+
+body.modo-escuro .card-recomendacao {
+    background-color: #49372d;
+    border-color: #624a3b;
+    color: #f7f1e9;
+}
+
+body.modo-escuro .card-recomendacao p {
+    color: #d2bca9;
+}
+
+body.modo-escuro .contato {
+    background-color: #352821;
+    color: #f7f1e9;
+}
+
+body.modo-escuro .campo-contato input,
+body.modo-escuro .campo-contato textarea {
+    background-color: #49372d;
+    color: #f7f1e9;
+    border-color: #765036;
+}
+
+
+body.modo-escuro .campo-contato label {
+    color: #f7f1e9;
+}
+
+body.modo-escuro .contato > p {
+    color: #d2bca9;
+}
+
+body.modo-escuro #formContato button {
+    background-color: #765036;
+}
+
+body.modo-escuro #formContato button:hover {
+    background-color: #946b4d;
+}
+
+
+/* formulario etc */
+
+.contato {
+    margin: 40px 60px;
+    padding: 35px;
+    background-color: #eee1d4;
+    border-radius: 15px;
+    color: #3f2a1e;
+}
+
+.contato h2 {
+    font-family: 'Libre Baskerville', serif;
+    margin-bottom: 10px;
+}
+
+.contato > p {
+    color: #8c7b6d;
+    margin-bottom: 25px;
+}
+
+#formContato {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.campo-contato {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+    gap: 8px;
+}
+
+.campo-contato label {
+    font-weight: bold;
+    color: #3f2a1e;
+}
+
+.campo-contato input,
+.campo-contato textarea {
+    padding: 13px;
+    border: 1px solid #d2bca9;
+    border-radius: 8px;
+    background-color: #fffaf5;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.campo-contato input:focus,
+.campo-contato textarea:focus {
+    border-color: #765036;
+    box-shadow: 0 0 5px #76503640;
+}
+
+.campo-contato textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#formContato button {
+    background-color: #3f2a1e;
+    color: #fffaf5;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#formContato button:hover {
+    background-color: #765036;
+}
+
+#resultadoFormulario {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+/* RESPONSIVIDADE DAS NOVAS SEÇÕES */
+
+@media (max-width: 768px) {
+    .recomendacoes,
+    .contato {
+        margin: 30px 25px;
+        padding: 25px;
+    }
+
+    .lista-recomendacoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .recomendacoes,
+    .contato {
+        margin: 25px 0;
+        padding: 20px;
+    }
+
+    .lista-recomendacoes {
+        grid-template-columns: 1fr;
+    }
+
+    #formContato button {
+        width: 100%;
+    }
 }
